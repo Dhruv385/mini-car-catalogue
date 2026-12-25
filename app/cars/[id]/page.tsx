@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { API_BASE_URL } from "@/lib/constants";
 import type { Car, ProductsResponse } from "@/lib/types";
+import FavouriteButton from "@/app/components/FavouriteButton";
 
 type Params = Promise<{ id: string }>;
 
@@ -59,8 +60,13 @@ export default async function CarDetailPage({ params }: { params: Params }) {
         &larr; Back to all cars
       </Link>
 
-      <h1 className="mt-4 text-2xl font-bold">{car.title}</h1>
-      <p className="mt-1 text-gray-600">{car.brand}</p>
+      <div className="mt-4 flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold">{car.title}</h1>
+          <p className="mt-1 text-gray-600">{car.brand}</p>
+        </div>
+        <FavouriteButton car={car} />
+      </div>
       <p className="mt-2 text-lg font-semibold">
         ${car.price.toLocaleString()}
       </p>
@@ -80,8 +86,6 @@ export default async function CarDetailPage({ params }: { params: Params }) {
           </div>
         ))}
       </div>
-
-      
     </div>
   );
 }
