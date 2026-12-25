@@ -56,26 +56,26 @@ export default async function CarDetailPage({ params }: { params: Params }) {
 
   return (
     <div>
-      <Link href="/cars" className="text-sm text-gray-600 hover:text-black">
+      <Link href="/cars" className="text-sm text-gray-600 hover:text-black dark:text-gray-400 dark:hover:text-white">
         &larr; Back to all cars
       </Link>
 
       <div className="mt-4 flex items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">{car.title}</h1>
-          <p className="mt-1 text-gray-600">{car.brand}</p>
+          <p className="mt-1 text-gray-600 dark:text-gray-400">{car.brand}</p>
         </div>
         <FavouriteButton car={car} />
       </div>
       <p className="mt-2 text-lg font-semibold">
         ${car.price.toLocaleString()}
       </p>
-      <p className="mt-6 text-gray-700">{car.description}</p>
+      <p className="mt-6 text-gray-700 dark:text-gray-300">{car.description}</p>
       <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {car.images.map((src, index) => (
           <div
             key={src}
-            className="relative aspect-square overflow-hidden rounded bg-gray-50"
+            className="relative aspect-square overflow-hidden rounded bg-gray-50 dark:bg-gray-800"
           >
             <Image
               src={src}
