@@ -89,7 +89,7 @@ export default function NewCarPage() {
   return (
     <div>
       <h1 className="text-2xl font-bold">Add Car</h1>
-      <p className="mt-2 text-gray-600">
+      <p className="mt-2 text-gray-600 dark:text-gray-400">
         This is a practice form — the car won&apos;t be added to the catalogue,
         but the image upload is real.
       </p>
@@ -104,7 +104,7 @@ export default function NewCarPage() {
             type="text"
             value={name}
             onChange={(event) => setName(event.target.value)}
-            className="mt-1 w-full rounded border border-gray-300 px-3 py-1.5 text-sm"
+            className="mt-1 w-full rounded border border-gray-300 px-3 py-1.5 text-sm dark:border-gray-700 dark:bg-gray-900"
           />
         </div>
 
@@ -118,7 +118,7 @@ export default function NewCarPage() {
             min="0"
             value={price}
             onChange={(event) => setPrice(event.target.value)}
-            className="mt-1 w-full rounded border border-gray-300 px-3 py-1.5 text-sm"
+            className="mt-1 w-full rounded border border-gray-300 px-3 py-1.5 text-sm dark:border-gray-700 dark:bg-gray-900"
           />
         </div>
 
@@ -134,32 +134,32 @@ export default function NewCarPage() {
             className="mt-1 w-full text-sm"
           />
           {imageError && (
-            <p className="mt-1 text-sm text-red-600">{imageError}</p>
+            <p className="mt-1 text-sm text-red-600 dark:text-red-400">{imageError}</p>
           )}
           {preview && (
-            <div className="relative mt-3 aspect-square w-32 overflow-hidden rounded bg-gray-50">
+            <div className="relative mt-3 aspect-square w-32 overflow-hidden rounded bg-gray-50 dark:bg-gray-800">
               <Image src={preview} alt="Selected preview" fill className="object-contain" />
             </div>
           )}
         </div>
 
-        {formError && <p className="text-sm text-red-600">{formError}</p>}
+        {formError && <p className="text-sm text-red-600 dark:text-red-400">{formError}</p>}
 
         <button
           type="submit"
           disabled={submitting}
-          className="rounded border border-gray-300 px-3 py-1.5 text-sm hover:bg-gray-100 disabled:opacity-50"
+          className="rounded border border-gray-300 px-3 py-1.5 text-sm hover:bg-gray-100 disabled:opacity-50 dark:border-gray-700 dark:hover:bg-gray-800"
         >
           {submitting ? "Uploading…" : "Add car"}
         </button>
       </form>
 
       {uploadedUrl && (
-        <div className="mt-6 rounded border border-green-200 bg-green-50 p-4">
-          <p className="text-sm font-medium text-green-800">
+        <div className="mt-6 rounded border border-green-200 bg-green-50 p-4 dark:border-green-900 dark:bg-green-950">
+          <p className="text-sm font-medium text-green-800 dark:text-green-400">
             Upload successful.
           </p>
-          <div className="relative mt-3 aspect-square w-32 overflow-hidden rounded bg-white">
+          <div className="relative mt-3 aspect-square w-32 overflow-hidden rounded bg-white dark:bg-gray-900">
             <Image src={uploadedUrl} alt={name} fill className="object-contain" />
           </div>
         </div>

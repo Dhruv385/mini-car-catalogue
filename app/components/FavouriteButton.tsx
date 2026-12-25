@@ -21,7 +21,7 @@ export default function FavouriteButton({ car }: { car: Car }) {
     <button
       type="button"
       onClick={handleClick}
-      className="rounded border border-gray-300 px-3 py-1.5 text-sm hover:bg-gray-100"
+      className="rounded border border-gray-300 px-3 py-1.5 text-sm hover:bg-gray-100 dark:border-gray-700 dark:hover:bg-gray-800"
     >
       {favourited ? "★ Saved to favourites" : "☆ Save to favourites"}
     </button>
