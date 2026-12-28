@@ -25,7 +25,7 @@ export default async function CarsPage() {
   return (
     <div>
       <h1 className="text-2xl font-bold">All Cars</h1>
-      <p className="mt-2 text-gray-600">
+      <p className="mt-2 text-gray-600 dark:text-gray-400">
         All cars in the catalogue.
       </p>
 
@@ -34,9 +34,9 @@ export default async function CarsPage() {
           <Link
             key={car.id}
             href={`/cars/${car.id}`}
-            className="rounded border border-gray-200 p-3 hover:border-gray-400"
+            className="rounded border border-gray-200 p-3 hover:border-gray-400 dark:border-gray-800 dark:hover:border-gray-600"
           >
-            <div className="relative aspect-square w-full overflow-hidden rounded bg-gray-50">
+            <div className="relative aspect-square w-full overflow-hidden rounded bg-gray-50 dark:bg-gray-800">
               <Image
                 src={car.thumbnail}
                 alt={car.title}
@@ -45,8 +45,8 @@ export default async function CarsPage() {
               />
             </div>
             <p className="mt-2 font-medium">{car.title}</p>
-            <p className="text-sm text-gray-600">{car.brand}</p>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-gray-600 dark:text-gray-400">{car.brand}</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">
               ${car.price.toLocaleString()}
             </p>
           </Link>
