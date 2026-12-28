@@ -1,13 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function ThemeToggle() {
   const [isDark, setIsDark] = useState(false);
 
+  useEffect(() => {
+    setIsDark(document.documentElement.classList.contains("dark"));
+  }, []);
+
   function handleClick() {
-    document.documentElement.classList.toggle("dark");
-    setIsDark((current) => !current);
+    const next = !isDark;
+    document.documentElement.classList.toggle("dark", next);
+    document.cookie = `theme=${next ? "dark" : "light"}; path=/; max-age=31536000`;
+    setIsDark(next);
   }
 
   return (
